@@ -54,4 +54,22 @@ public class MutationResolver implements GraphQLRootResolver {
         // The helper handles the actual persistence or logic of adding the entity
         return helper.addUniteEnseignement(ue);
     }
+
+    public boolean updateUE(int code, String domaine, String responsable, Integer credits, Integer semestre) {
+        // Get the existing UE
+        UniteEnseignement existingUE = helper.getUEByCode(code);
+        if (existingUE == null) {
+            return false; // UE not found
+        }
+
+        // Update only provided fields (null means no change)
+        if (domaine != null) existingUE.setDomaine(domaine);
+        if (responsable != null) existingUE.setResponsable(responsable);
+        if (credits != null) existingUE.setCredits(credits);
+        if (semestre != null) existingUE.setSemestre(semestre);
+
+        // Save updated UE
+        return helper.updateUniteEnseignement(code, existingUE);
+    }
+
 }
